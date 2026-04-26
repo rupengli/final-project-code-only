@@ -1,0 +1,7 @@
+numpy
+PyYAML
+matplotlib
+resdata
+gymnasium
+torch
+stable-baselines3

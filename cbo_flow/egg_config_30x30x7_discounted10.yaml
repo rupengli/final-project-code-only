@@ -1,0 +1,74 @@
+paths:
+  dataset_root: Egg_Model_Data_Files_v2_coarse_30x30x7
+  work_dir: runs/egg_1stage_30x30x7_discounted10
+  output_dir: out_serial
+
+flow:
+  enable_ecl_output: true
+  threads_per_process: 2
+
+perm_realization: 1
+
+controls:
+  n_stages: 1
+  bounds:
+    Q_INJ_MIN: 0.2
+    Q_INJ_MAX: 79.5
+    BHP_MIN: 350.0
+    BHP_MAX: 395.0
+  prod_bhp_fixed: 395.0
+  vars: [10, 20, 10, 20, 10, 20, 10, 20]
+
+economics:
+  oil_price_usd_per_sm3: 503.184861632
+  wprod_cost_usd_per_sm3: 31.449053852
+  winj_cost_usd_per_sm3: 31.449053852
+  discount_rate_annual: 0.10
+
+constraints:
+  eps: 1.0e-12
+  C_order:
+    [
+      C1_PeakFieldWaterInjectionRate,
+      C2_PeakFieldWaterProductionRate,
+      C3_PeakFieldLiquidRate,
+      C4_PeakFieldWaterCut,
+      C5_EarlyWaterCutUpToYears,
+      C6_BreakthroughTimeSpreadAcrossProducers,
+    ]
+  C1_PeakFieldWaterInjectionRate:
+    enable: true
+    limit: 636.0
+  C2_PeakFieldWaterProductionRate:
+    enable: true
+    limit_factor: 1.1
+  C3_PeakFieldLiquidRate:
+    enable: true
+    limit_factor: 1.1
+  C4_PeakFieldWaterCut:
+    enable: true
+    limit: 0.95
+  C5_EarlyWaterCutUpToYears:
+    enable: true
+    years: 2.0
+    wc_eps: 0.01
+  C6_BreakthroughTimeSpreadAcrossProducers:
+    enable: true
+    wc_eps: 0.01
+    delta_years_max: 6.0
+
+plot:
+  enable: true
+  source: prt
+  x: dates
+  qliq: true
+  wc: true
+  save: rates_prt.png
+
+plot_prod_wc:
+  enable: true
+  mode: combined
+  x: dates
+  save_dir: .
+  save: WC_PROD.png
+  wc_lines: [0.01, 0.95]

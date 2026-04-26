@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Logs and local outputs
+*.log
+*.out
+*.csv
+*.json
+*.png
+*.pdf
+
+# Large simulator data and run caches should stay outside this repo
+Egg_Model_Data_Files_v2/
+Egg_Model_Data_Files_v2_coarse_30x30x7/
+runs/
