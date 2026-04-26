@@ -36,3 +36,11 @@ The code was curated from:
 - `/mnt/SHARE/AAI/Final_Project_Organized`
 
 This repo is intended as a minimal submission-facing code package rather than the full working archive.
+
+## Quick start
+
+1. Read [DATA.md](DATA.md) and place the required Egg datasets at the repository root.
+2. Create the environment from `environment.yml`.
+3. Make sure the `flow` simulator is installed and on `PATH`.
+4. Run the check in [SMOKE_TEST.md](SMOKE_TEST.md).
+5. Use [REPRO.md](REPRO.md) for H1/H2 and figure-generation commands.
